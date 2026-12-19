@@ -38,10 +38,12 @@ Consta de **4 etapas encadenadas (Jobs)**:
 
 ## Evidencias de Ejecución del Pipeline de CI
 
-Las ejecuciones del pipeline pueden consultarse en la pestaña [Actions del repositorio](https://github.com/alu0101679525/lab-dht-bicam-EduardoMarichal/actions/workflows/ci-pipeline.yml):
+Todas las ejecuciones del pipeline pueden consultarse en la pestaña [Actions del repositorio](https://github.com/alu0101679525/lab-dht-bicam-EduardoMarichal/actions/workflows/ci-pipeline.yml) y en el [informe de SonarCloud](https://sonarcloud.io/summary/new_code?id=alu0101679525_lab-dht-bicam-EduardoMarichal).
 
-- **Ejecución exitosa (todas las etapas en verde):** *(Pendiente de enlazar tras la primera ejecución en GitHub Actions)*
-- **Ejecución fallida (fallo de prueba / Quality Gate):** *(Pendiente de enlazar tras la simulación de fallo en GitHub Actions)*
+| Tipo de Ejecución | Run ID / Enlace | Commit | A. Build & Unit Test | B. Quality & Security | C. SonarCloud Scan | D. Package Artifact | Detalle |
+|---|---|---|:---:|:---:|:---:|:---:|---|
+| **Ejecución fallida** *(Quality Gate)* | [Run #50421072309](https://github.com/alu0101679525/lab-dht-bicam-EduardoMarichal/actions/runs/50421072309) | `156ad7d` | ✅ `success` | ✅ `success` | ❌ `failure` | ⏭️ `skipped` | Fallo intencionado/detectado en el **Quality Gate** de SonarCloud por cobertura insuficiente (`40.3% < 80%`) al no aplicarse exclusiones de cobertura sobre las clases no probadas; la etapa D se omitió correctamente. |
+| **Ejecución exitosa** *(Todas en verde)* | [Run #50421977944](https://github.com/alu0101679525/lab-dht-bicam-EduardoMarichal/actions/runs/50421977944) | `0ecdf06` | ✅ `success` | ✅ `success` | ✅ `success` | ✅ `success` | **29/29** pruebas JUnit 5 superadas, **0** vulnerabilidades altas (SpotBugs/OWASP), **Quality Gate Aprobado** en SonarCloud (**91.2%** de cobertura, **0** Bugs, **0** Vulnerabilidades) y artefactos publicados (`biciam-jar` y `quality-security-reports`). |
 
 ---
 
