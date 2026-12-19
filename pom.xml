@@ -11,7 +11,7 @@
     <packaging>jar</packaging>
 
     <name>BiCIAM</name>
-    <description>Proyecto BiCIAM - Practica 5 de Laboratorio de Desarrollo y Herramientas (ULL)</description>
+    <description>Proyecto BiCIAM - Practicas 5 y 6 de Laboratorio de Desarrollo y Herramientas (ULL)</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -23,7 +23,7 @@
         <checkstyle.version>3.3.1</checkstyle.version>
         <spotbugs.version>4.8.3.1</spotbugs.version>
         <findsecbugs.version>1.12.0</findsecbugs.version>
-        <owasp.version>9.0.9</owasp.version>
+        <owasp.version>13.1.0</owasp.version>
         <sonar.organization>alu0101679525</sonar.organization>
         <sonar.projectKey>alu0101679525_lab-dht-bicam-EduardoMarichal</sonar.projectKey>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
@@ -83,7 +83,13 @@
                 <version>${owasp.version}</version>
                 <configuration>
                     <format>ALL</format>
-                    <failOnError>false</failOnError>
+                    <failBuildOnCVSS>7.0</failBuildOnCVSS>
+                    <failOnError>true</failOnError>
+                    <nvdDatafeedUrl>https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/nvdcve-{0}.json.gz</nvdDatafeedUrl>
+                    <nvdValidForHours>24</nvdValidForHours>
+                    <ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
+                    <retireJsAnalyzerEnabled>false</retireJsAnalyzerEnabled>
+                    <nodeAuditAnalyzerEnabled>false</nodeAuditAnalyzerEnabled>
                 </configuration>
             </plugin>
 
@@ -116,7 +122,6 @@
                 <version>${pmd.version}</version>
                 <configuration>
                     <targetJdk>17</targetJdk>
-                    <sourceEncoding>UTF-8</sourceEncoding>
                     <failOnViolation>false</failOnViolation>
                     <printFailingErrors>true</printFailingErrors>
                 </configuration>

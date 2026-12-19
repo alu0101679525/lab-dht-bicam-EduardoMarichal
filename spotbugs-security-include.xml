@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!--
+        Filtro de seguridad para la etapa Quality & Security Analysis del pipeline CI.
+        Hace fallar el build si SpotBugs + FindSecBugs detectan cualquier vulnerabilidad
+        de categoria SECURITY con prioridad Alta (Priority = 1).
+    -->
+    <Match>
+        <Bug category="SECURITY"/>
+        <Priority value="1"/>
+    </Match>
+</FindBugsFilter>
